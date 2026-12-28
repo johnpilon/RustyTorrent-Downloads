@@ -1,6 +1,6 @@
 # RustyTorrent privacy policy
 
-Effective December 27, 2026
+Effective December 28, 2026
 
 RustyTorrent is a desktop BitTorrent client published by 2188354 Alberta Inc. It runs on your computer without a RustyTorrent account. The app does not send usage analytics or automatic crash reports to the publisher. We do not sell your personal information.
 
@@ -12,11 +12,11 @@ Depending on your settings, RustyTorrent may contact local devices for peer disc
 
 ## Searches, feeds and downloads
 
-Search terms go to the sources you enable when you run a search. You can review, disable or remove sources in Search → Sources. Optional catalog and plugin requests contact GitHub and the hosts of the plugins you choose. In earlier desktop releases, Internet Archive was enabled initially and opening Sources could refresh the catalog automatically. Python plugins run locally with your user permissions and may contact other services. Only install plugins you trust.
+Search terms go to the sources you enable when you run a search. You can review, disable or remove sources in Search → Sources. Optional catalog and plugin requests contact GitHub and the hosts of the plugins you choose. Starting with 0.0.27, source setup uses the system connection even when the selected torrent VPN is disconnected. This includes browsing, installing and updating plugins and testing a feed. These services can see your connection address. Testing a feed sends the API key you provide to that feed. Searches and torrent downloads still use the selected adapter settings. In earlier desktop releases, Internet Archive was enabled initially and opening Sources could refresh the catalog automatically. Python plugins run locally with your user permissions and may contact other services. Only install plugins you trust.
 
 Web seeds, RSS subscriptions and URLs you open contact the relevant servers. Feeds can refresh in the background. These services may receive your address, requested URL, search terms and credentials you supply. Disable refresh or remove a feed to stop its automatic requests.
 
-Microsoft handles Store installation and updates under the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement). Direct-download editions contact GitHub when you check for updates. Starting with version 0.0.25, you can enable **Settings → Interface → Check for updates on startup**. This option is off by default. When enabled, RustyTorrent checks once per launch. Both checks use the selected network adapter and proxy settings. GitHub receives the app version and network request details, including the address making the request. The check sends no torrent list, file paths or search terms. You choose whether to download an update. Downloads and these public help pages are hosted by GitHub under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+Microsoft handles Store installation and updates under the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement). Direct-download editions contact GitHub when you check for updates. Starting with version 0.0.25, you can enable **Settings → Interface → Check for updates on startup**. This option is off by default. When enabled, RustyTorrent checks once per launch. Starting with 0.0.27, checks and downloads use the system connection and respect the configured proxy. This can expose your regular IP address to GitHub even if torrent transfers are waiting for a VPN. Earlier versions use the selected network adapter and proxy settings. GitHub receives the app version and network request details, including the address making the request. The check sends no torrent list, file paths or search terms. You choose whether to download an update. Downloads and these public help pages are hosted by GitHub under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Local storage and control
 
