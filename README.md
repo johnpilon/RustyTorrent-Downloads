@@ -24,7 +24,13 @@ The matching `.sha256` text files are listed under **Assets** on each release pa
 
 Microsoft Store installations use **Microsoft Store → Downloads**. If you see an older version after updating, choose **File → Exit** before reopening the app. [Check which copy is running on Linux](SUPPORT.md#i-installed-an-update-but-still-see-an-older-version).
 
-For **direct downloads of 0.0.23 and later on Windows and Linux**, choose **Help → About RustyTorrent → Check for updates**. The updater contacts GitHub only when you request a check or download. It needs no GitHub account, token or GitHub CLI. Choose a package to download it with progress and cancellation. RustyTorrent checks its size and SHA-256 before saving it in Downloads. Open the installer or show the file in its folder when you are ready.
+For Windows and Linux direct downloads, choose **Help → About RustyTorrent → Check for updates**. No GitHub account, token or GitHub CLI is required.
+
+**On 0.0.23 or 0.0.24**, choose the package that matches your installation and install 0.0.25 manually. Choose **File → Exit** first, then reopen RustyTorrent and confirm the version in About.
+
+**Starting with 0.0.25**, choose **Update now** when a signed update is available for your installation. RustyTorrent downloads the matching package, checks its signature, size and SHA-256, saves transfer progress and reopens your profile after installation. You can cancel during the download. Debian and Ubuntu may ask for permission. If your installation cannot update in place, choose a manual download.
+
+**Settings → Interface → Check for updates on startup** is off by default. Turn it on for a notification when a newer build is available. You choose when to install it.
 
 **Upgrading from 0.0.22 or earlier?** Use the download links on this page once. The older updater points to the previous distribution site and may ask you to sign in. You can skip that prompt. Mac users can check this page for new builds.
 
