@@ -42,7 +42,8 @@ Copy the entire block into PowerShell. It checks the installer before opening it
     $ErrorActionPreference = 'Stop'
     $msi = Join-Path $env:TEMP "RustyTorrent-$([guid]::NewGuid()).msi"
     $url = 'https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.23/RustyTorrent-0.0.23-windows-x64.msi'
-    curl.exe --fail --location --progress-bar --output $msi $url
+    Write-Host 'Downloading and verifying RustyTorrent...'
+    curl.exe --fail --location --silent --show-error --output $msi $url
     if ($LASTEXITCODE -ne 0) { throw "Download failed" }
     $expected = "366a66f4f4abc34b97b6fd3eef0f4065ac604e2578b2373465ef0cac623a41fe"
     if ((Get-FileHash -LiteralPath $msi -Algorithm SHA256).Hash -ne $expected) { throw "Checksum mismatch" }
