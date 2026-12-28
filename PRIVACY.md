@@ -16,7 +16,7 @@ Search terms go to the sources you enable when you run a search. You can review,
 
 Web seeds, RSS subscriptions and URLs you open contact the relevant servers. Feeds can refresh in the background. These services may receive your address, requested URL, search terms and credentials you supply. Disable refresh or remove a feed to stop its automatic requests.
 
-Microsoft handles Store installation and updates under the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement). In direct-download editions, a manual update check contacts GitHub with the app version and network request details. Downloads and these public help pages are hosted by GitHub under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+Microsoft handles Store installation and updates under the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement). Direct-download editions contact GitHub when you check for updates. Starting with version 0.0.25, you can enable **Settings → Interface → Check for updates on startup**. This option is off by default. When enabled, RustyTorrent checks once per launch. Both checks use the selected network adapter and proxy settings. GitHub receives the app version and network request details, including the address making the request. The check sends no torrent list, file paths or search terms. You choose whether to download an update. Downloads and these public help pages are hosted by GitHub under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Local storage and control
 
