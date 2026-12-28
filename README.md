@@ -22,7 +22,7 @@ The matching `.sha256` text files are listed under **Assets** on each release pa
 
 Windows 10 and 11 x64 users can also install RustyTorrent free from the [Microsoft Store](https://apps.microsoft.com/detail/9NMQQ8QKM4R2). The Store handles updates. New versions appear there after Microsoft approves them.
 
-## First launch with 0.0.26
+## First launch
 
 The default **Whichever VPN is connected** setting waits for a VPN before starting transfers and searches. Connect your VPN to resume automatically. To use your regular connection for this session, choose **Continue without VPN**. Select **Remember my choice** only if you want to allow that fallback on future launches. If you previously selected a specific adapter, RustyTorrent keeps that selection.
 
@@ -30,13 +30,15 @@ The default **Whichever VPN is connected** setting waits for a VPN before starti
 
 Microsoft Store installations use **Microsoft Store → Downloads**. If you see an older version after updating, choose **File → Exit** before reopening the app. [Check which copy is running on Linux](SUPPORT.md#i-installed-an-update-but-still-see-an-older-version).
 
-For Windows and Linux direct downloads, choose **Help → About RustyTorrent → Check for updates**. No GitHub account, token or GitHub CLI is required.
+For direct downloads on Windows and Linux, choose **Help → Check for updates** on 0.0.27 or later. In earlier versions, choose **Help → About RustyTorrent → Check for updates**. No GitHub account, token or GitHub CLI is required.
 
 **On 0.0.23 or 0.0.24**, choose the package that matches your installation and install it manually. Choose **File → Exit** first, then reopen RustyTorrent and confirm the version in About.
 
 **Starting with 0.0.25**, choose **Update now** when a signed update is available for your installation. RustyTorrent downloads the matching package, checks its signature, size and SHA-256, saves transfer progress and reopens your profile after installation. You can cancel during the download. Debian and Ubuntu may ask for permission. If your installation cannot update in place, choose a manual download.
 
-**Settings → Interface → Check for updates on startup** is off by default. Turn it on for a notification when a newer build is available. You choose when to install it.
+**Settings → Interface → Check for updates on startup** is off by default. Turn it on for a notification when a newer build is available. You choose when to install it. Starting with 0.0.27, updates and source setup can use your system connection while the torrent VPN is disconnected. Update requests honor your configured proxy. GitHub and other services may see your regular IP address. Searches and transfers keep their adapter restrictions.
+
+**No password prompt on Linux?** On Debian, Ubuntu and Mint with 0.0.27 or later, choose **Use a terminal for authorization** before **Update now**. On older versions, exit the app and use the [Debian installation command](#linux-x86_64).
 
 **Upgrading from 0.0.22 or earlier?** Use the download links on this page once. The older updater points to the previous distribution site and may ask you to sign in. You can skip that prompt. Mac users can check this page for new builds.
 
