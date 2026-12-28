@@ -4,6 +4,8 @@ A desktop BitTorrent client for Windows, Linux and macOS. RustyTorrent can adjus
 
 **Download directly without a GitHub account.** If you already have RustyTorrent, see [how to check for updates](#check-for-updates-in-the-app).
 
+[Support and troubleshooting](SUPPORT.md) · [Privacy policy](PRIVACY.md)
+
 ## Download
 
 Windows and Linux use **[0.0.23](https://github.com/johnpilon/RustyTorrent-Downloads/releases/tag/v0.0.23)**. Both experimental Mac builds use **[0.0.21](https://github.com/johnpilon/RustyTorrent-Downloads/releases/tag/v0.0.21)**. Choose a package below or [install from the command line](#install-from-the-command-line).
@@ -20,7 +22,9 @@ The matching `.sha256` text files are listed under **Assets** on each release pa
 
 ## Check for updates in the app
 
-In **0.0.23 and later on Windows and Linux**, choose **Help → About RustyTorrent → Check for updates**. The updater contacts GitHub only when you request a check or download. It needs no GitHub account, token or GitHub CLI. Choose a package to download it with progress and cancellation. RustyTorrent checks its size and SHA-256 before saving it in Downloads. Open the installer or show the file in its folder when you are ready.
+Microsoft Store installations use **Microsoft Store → Downloads**. If you see an older version after updating, choose **File → Exit** before reopening the app. [Check which copy is running on Linux](SUPPORT.md#i-installed-an-update-but-still-see-an-older-version).
+
+For **direct downloads of 0.0.23 and later on Windows and Linux**, choose **Help → About RustyTorrent → Check for updates**. The updater contacts GitHub only when you request a check or download. It needs no GitHub account, token or GitHub CLI. Choose a package to download it with progress and cancellation. RustyTorrent checks its size and SHA-256 before saving it in Downloads. Open the installer or show the file in its folder when you are ready.
 
 **Upgrading from 0.0.22 or earlier?** Use the download links on this page once. The older updater points to the previous distribution site and may ask you to sign in. You can skip that prompt. Mac users can check this page for new builds.
 
