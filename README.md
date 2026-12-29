@@ -8,13 +8,13 @@ A desktop BitTorrent client for Windows, Linux and macOS. RustyTorrent can adjus
 
 ## Download
 
-Windows and Linux use **[0.0.27](https://github.com/johnpilon/RustyTorrent-Downloads/releases/tag/v0.0.27)**. Both experimental Mac builds use **[0.0.21](https://github.com/johnpilon/RustyTorrent-Downloads/releases/tag/v0.0.21)**. Choose a package below or [install from the command line](#install-from-the-command-line).
+Windows and Linux use **[0.0.28](https://github.com/johnpilon/RustyTorrent-Downloads/releases/tag/v0.0.28)**. Both experimental Mac builds use **[0.0.21](https://github.com/johnpilon/RustyTorrent-Downloads/releases/tag/v0.0.21)**. Choose a package below or [install from the command line](#install-from-the-command-line).
 
 | Platform | Download |
 | --- | --- |
-| Windows 10 or 11 · x64 | [Windows installer (.msi)](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.27/RustyTorrent-0.0.27-windows-x64.msi) · [Portable ZIP](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.27/RustyTorrent-0.0.27-windows-x64.zip) |
-| Debian or Ubuntu · x86_64 | [Debian package (.deb)](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.27/rustytorrent_0.0.27-1_amd64.deb) |
-| Other Linux · x86_64 | [AppImage](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.27/RustyTorrent-0.0.27-x86_64.AppImage) · [Portable archive (.tar.gz)](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.27/RustyTorrent-0.0.27-linux-x86_64.tar.gz) |
+| Windows 10 or 11 · x64 | [Windows installer (.msi)](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.28/RustyTorrent-0.0.28-windows-x64.msi) · [Portable ZIP](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.28/RustyTorrent-0.0.28-windows-x64.zip) |
+| Debian or Ubuntu · x86_64 | [Debian package (.deb)](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.28/rustytorrent_0.0.28-1_amd64.deb) |
+| Other Linux · x86_64 | [AppImage](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.28/RustyTorrent-0.0.28-x86_64.AppImage) · [Portable archive (.tar.gz)](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.28/RustyTorrent-0.0.28-linux-x86_64.tar.gz) |
 | Apple Silicon · macOS 13+ | [Apple Silicon ZIP](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.21/RustyTorrent-0.0.21-macos-arm64.zip) |
 | Intel · macOS 13+ | [Intel ZIP](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.21/RustyTorrent-0.0.21-macos-x86_64.zip) |
 
@@ -59,11 +59,11 @@ Copy the entire block into PowerShell. It checks the installer before opening it
 & {
     $ErrorActionPreference = 'Stop'
     $msi = Join-Path $env:TEMP "RustyTorrent-$([guid]::NewGuid()).msi"
-    $url = 'https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.27/RustyTorrent-0.0.27-windows-x64.msi'
+    $url = 'https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.28/RustyTorrent-0.0.28-windows-x64.msi'
     Write-Host 'Downloading and verifying RustyTorrent...'
     curl.exe --fail --location --silent --show-error --output $msi $url
     if ($LASTEXITCODE -ne 0) { throw "Download failed" }
-    $expected = "c246637e564275a468d4f30fbf91f37fac8827e05e9bbb3e1581e721305fea3c"
+    $expected = "5ce721e2c476afcb2aeb0abada3fc16dbac6dcdc177d36d072798023df057a32"
     if ((Get-FileHash -LiteralPath $msi -Algorithm SHA256).Hash -ne $expected) { throw "Checksum mismatch" }
     Start-Process msiexec.exe -ArgumentList "/i `"$msi`"" -Wait
 }
@@ -83,9 +83,9 @@ On Debian or Ubuntu, use the DEB package. For a standalone app, mark the AppImag
     set -eu
     work=$(mktemp -d)
     cd "$work"
-    pkg=rustytorrent_0.0.27-1_amd64.deb
-    curl -fL --progress-bar -o "$pkg" "https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.27/$pkg"
-    printf '%s  %s\n' '36ac5630992b97e86cb22d51271647d7dcad93d9ea47ddb7bc70a1d3f518d30a' "$pkg" | sha256sum -c -
+    pkg=rustytorrent_0.0.28-1_amd64.deb
+    curl -fL --progress-bar -o "$pkg" "https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.28/$pkg"
+    printf '%s  %s\n' 'bf362b499dbdd462a43ddef88c1850b9e7dd36c5ae2cb893a8489dea5820424c' "$pkg" | sha256sum -c -
     sudo apt install "./$pkg"
 )
 ```
@@ -100,9 +100,9 @@ On Debian or Ubuntu, use the DEB package. For a standalone app, mark the AppImag
     set -eu
     work=$(mktemp -d)
     cd "$work"
-    pkg=RustyTorrent-0.0.27-linux-x86_64.tar.gz
-    curl -fL --progress-bar -o "$pkg" "https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.27/$pkg"
-    printf '%s  %s\n' 'b86a218ffa9a6e4e44b61bbbf39c66d0c2faad6eabf34f340a0f2d8c54e54074' "$pkg" | sha256sum -c -
+    pkg=RustyTorrent-0.0.28-linux-x86_64.tar.gz
+    curl -fL --progress-bar -o "$pkg" "https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.28/$pkg"
+    printf '%s  %s\n' '0413028eaebacde77ddc1538fbf8d684455ee5fea68008cec6fa562aaec40854' "$pkg" | sha256sum -c -
     tar -xzf "$pkg"
     ./rustytorrent/install-user.sh
 )
