@@ -8,15 +8,15 @@ A desktop BitTorrent client for Windows, Linux and macOS. RustyTorrent can adjus
 
 ## Download
 
-Windows and Linux use **[0.0.30](https://github.com/johnpilon/RustyTorrent-Downloads/releases/tag/v0.0.30)**. Both experimental Mac builds use **[0.0.21](https://github.com/johnpilon/RustyTorrent-Downloads/releases/tag/v0.0.21)**. Choose a package below or [install from the command line](#install-from-the-command-line).
+Windows and Linux use **[0.0.30](https://github.com/johnpilon/RustyTorrent-Downloads/releases/tag/v0.0.30)**. Both experimental Mac builds use **[0.0.30](https://github.com/johnpilon/RustyTorrent-Downloads/releases/tag/v0.0.30)**. Choose a package below or [install from the command line](#install-from-the-command-line).
 
 | Platform | Download |
 | --- | --- |
 | Windows 10 or 11 · x64 | [Windows installer (.msi)](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.30/RustyTorrent-0.0.30-windows-x64.msi) · [Portable ZIP](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.30/RustyTorrent-0.0.30-windows-x64.zip) |
 | Debian or Ubuntu · x86_64 | [Debian package (.deb)](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.30/rustytorrent_0.0.30-1_amd64.deb) |
 | Other Linux · x86_64 | [AppImage](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.30/RustyTorrent-0.0.30-x86_64.AppImage) · [Portable archive (.tar.gz)](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.30/RustyTorrent-0.0.30-linux-x86_64.tar.gz) |
-| Apple Silicon · macOS 13+ | [Apple Silicon ZIP](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.21/RustyTorrent-0.0.21-macos-arm64.zip) |
-| Intel · macOS 13+ | [Intel ZIP](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.21/RustyTorrent-0.0.21-macos-x86_64.zip) |
+| Apple Silicon · macOS 13+ | [Apple Silicon ZIP](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.30/RustyTorrent-0.0.30-macos-arm64.zip) |
+| Intel · macOS 13+ | [Intel ZIP](https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.30/RustyTorrent-0.0.30-macos-x86_64.zip) |
 
 The matching `.sha256` text files are listed under **Assets** on each release page. Windows on ARM, 32-bit Windows and Linux on ARM are not packaged.
 
@@ -126,16 +126,16 @@ This selects the correct processor and checks the ZIP and app signature. If you 
     set -eu
     arch=x86_64
     if [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ]; then arch=arm64; fi
-    name=RustyTorrent-0.0.21-macos-$arch
+    name=RustyTorrent-0.0.30-macos-$arch
     dest="$HOME/Applications/RustyTorrent.app"
     if [ -e "$dest" ]; then echo "Move the existing $dest first."; exit 1; fi
     work=$(mktemp -d)
     cd "$work"
-    base=https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.21
+    base=https://github.com/johnpilon/RustyTorrent-Downloads/releases/download/v0.0.30
     curl -fLsS -o "$name.zip" "$base/$name.zip"
     case "$arch" in
-        arm64) hash=e4b48755540b9daddbfccfbf33c2b740eca9b108a38d88ebb0f4965a44260dd2 ;;
-        x86_64) hash=5c0182cb72e1f4577e7937de0565d24ebf65f66c3bbea2d3d0715430dd4b94de ;;
+        arm64) hash=ddfcd2a001c6dc275ee165e8431de23c8162d9d3e123d0688c4956059fbdd664 ;;
+        x86_64) hash=1117b377bf7c0416d4975ac999ed5e4f381116ea366f3e5feed188f6390f27c4 ;;
     esac
     printf '%s  %s\n' "$hash" "$name.zip" | shasum -a 256 -c -
     ditto -x -k "$name.zip" .
